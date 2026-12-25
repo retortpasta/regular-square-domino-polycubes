@@ -1,0 +1,32 @@
+name: Verify polycubes
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check.py
+      - run: python3 meshes.py
+      - run: python3 family.py
+      - run: |
+          c++ -std=c++17 -O3 -Wall -Wextra surface.cpp -o /tmp/primary
+          c++ -std=c++17 -O3 -Wall -Wextra -DAUDIT surface.cpp -o /tmp/audit
+          for mode in primary audit; do
+            /tmp/$mode 90 | awk '$1=="area" {print $2 "," $3}' > /tmp/small
+            awk -F, 'NR>1 && $1<=90 && $2>0' data/census.csv | diff -u - /tmp/small
+          done
+  census:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        mode: [primary, audit]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash reproduce.sh ${{ matrix.mode }}

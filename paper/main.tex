@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={Balanced square-and-domino polycubes with manifold boundary}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{\vspace{-1.2em}Balanced square-and-domino polycubes\\with manifold boundary}
+\author{Yusuke Saito}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How small can a polycube be if its boundary is a surface with equally many unit-square and domino faces and no other faces? We prove by exhaustive enumeration that the least common multiplicity is 48. Exactly 2,278 shapes attain it up to isometry. Each has a connected boundary of genus one, and the possible volumes are 36, 40 and 44. We give a separate geometric proof of the minimum for a class of branching solids and a direct construction of all 92,118 translation classes of minimum volume.
+\end{abstract}
+
+\section{The boundary condition}
+A \emph{polycube} is a finite nonempty set of unit lattice cubes connected through shared faces. A \emph{face} of the solid is a maximal edge-connected patch of exposed unit squares in a common plane with the same outward normal. We count every boundary component, including any cavity walls. We call the solid \emph{regular} if its boundary is a topological 2-manifold, so every boundary point has a disk neighborhood.
+
+The June 2014 \emph{Math Magic} problem asks about polycubes with prescribed face areas and equal face counts \cite{friedman}. For areas one and two, the unrestricted minimum is 14 of each \cite{saito}. Four boundary squares meet along each of two edges of that minimizer. The additional regularity condition excludes it and gives the question considered here.
+
+\begin{theorem}\label{thm}
+Suppose a regular polycube has exactly $n$ square faces and $n$ domino faces, with no other faces. Then $n\ge48$ and its volume is at least 36. At $n=48$ the complete census is given in Table~\ref{tab}. Every such boundary is a torus.
+\end{theorem}
+\begin{figure}[h]
+\centering
+\includegraphics[width=.94\linewidth]{../assets/gallery.pdf}
+\caption{One minimizer of each volume. Blue marks squares and orange marks dominoes. Shading distinguishes the three visible orientations.}
+\end{figure}
+
+\newpage
+\section{A witness and a geometric counting argument}
+Write $V$ for volume, $E$ for the number of adjacent cube pairs and $S$ for surface area in unit squares. Then $S=6V-2E$. Connectivity gives $E\ge V-1$, so
+\[
+        3n=S\le4V+2
+\]
+in the balanced case. Thus $n\ge48$ will imply $V\ge36$ even when $n$ is allowed to vary.
+
+\paragraph{Construction.}
+Place four cubes, called hubs, at $(x,y,0)$ for $x,y\in\{0,3\}$. Join successive hubs by filling the lattice positions on the four sides of their square. From each hub extend one cube in each of the two outward horizontal directions, and two cubes both upward and downward. Figure~\ref{fig:cuts} records the resulting 36 cubes.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.78\linewidth]{../assets/layers.pdf}
+\caption{The two layers on either side of the middle are identical. Each colored cell represents one cube per layer. The four hubs in the middle are orange.}
+\label{fig:cuts}
+\end{figure}
+
+The hub and its six neighbors form a three-dimensional cross. At any vertex of the hub, the occupied octants are the hub and three face neighbors, with a single hexagonal boundary link. Away from hub vertices one sees a single cube or a pair adjacent along a face. Thus the solid is regular. The cube graph is a cycle with pendant paths, so $E=V=36$ and $S=144$. Every hub is completely covered. Each of the four pairs between hubs and eight vertical pairs gives four dominoes, one on each side. The remaining $144-2\cdot48=48$ squares are isolated.
+
+\paragraph{A wider class.}
+Consider regular polycubes with at least one hub in which every cube has either six neighbors (a hub), two opposite neighbors, or one neighbor. Require that no two hubs be adjacent and that all faces have area one or two. We first prove a sharp bound for this class without exhaustive search.
+
+\begin{proposition}\label{star}
+In this class balance forces $n\ge48$. Equality occurs precisely for four hubs at the corners of an axis-parallel rectangle of side lengths $a,b\in\{2,3\}$, joined along its sides, with four remaining arms per hub. Of the sixteen arms, $20-2a-2b$ have length two and the rest length one.
+\end{proposition}
+
+\newpage
+\begin{proof}
+Between hubs or from a hub to a leaf, the nonhub cubes form straight segments. Three consecutive nonhubs would expose a straight triple of squares, so each segment contains one or two nonhubs. Let $h$ count hubs, $b_0$ count segments joining two hubs and $l$ count pairs of adjacent nonhubs. Counting segments by their ends at hubs gives $6h-b_0$ segments, hence
+\[
+ V=7h-b_0+l,\qquad E=6h+l,\qquad S=30h-6b_0+4l.
+\]
+Only adjacent nonhubs give coplanar joins of boundary squares. Each such pair contributes exactly four dominoes. Balance therefore gives
+\[
+ 3(4l)=S,\qquad n=4l=15h-3b_0.
+\]
+Let $p_x,p_y,p_z$ count coordinate lines in the three directions that contain hubs. Along a line containing $k$ hubs at most $k-1$ consecutive pairs can be joined. Hence $b_0\le3h-p_x-p_y-p_z$. Also $p_xp_yp_z\ge h^2$. Indeed, write $A_{yz},B_{xz},C_{xy}$ for the indicator arrays of the three projections of the hubs. Cauchy--Schwarz gives
+\[
+ h^2\le\Big(\sum_{x,y} C_{xy}\sum_z A_{yz}B_{xz}\Big)^2
+ \le p_z\sum_{x,y}\Big(\sum_z A_{yz}^2\Big)\Big(\sum_z B_{xz}^2\Big)
+ =p_zp_xp_y.
+\]
+It follows that $n\ge6h+9h^{2/3}>48$ for $h\ge5$. For $h\le4$, the connected simple graph on hubs has no triangle. A rectilinear triangle would be collinear, with the middle hub blocking the long edge. A tree gives $n=12h+3$, contrary to $4\mid n$. The only remaining graph is a four-cycle, necessarily a rectangle since opposite steps must cancel and a collinear cycle is impossible. Its sides have length two or three.
+
+Now $n=48$, $l=12$ and $V=36$. The rectangle contains $2a+2b$ cubes including its corners. Subtracting these and the sixteen mandatory arm cubes leaves exactly $20-2a-2b$ extensions. Conversely, arms from different hubs stay at least two lattice units apart in some coordinate. Off the hub vertices there are only straight segments. The vertex and face checks for Figure~\ref{fig:cuts} therefore apply for every choice of extensions, giving the stated equality cases.
+\end{proof}
+
+\paragraph{Counting the family.}
+The hubs can be read off from the solid, so the rectangle and the extended arms are recoverable. A square has three choices of coordinate plane and a nonsquare has six ordered choices of axes. Up to translation this yields
+\[
+  3\binom{16}{12}+6\binom{16}{10}+3\binom{16}{8}
+  =5{,}460+48{,}048+38{,}610=92{,}118.
+\]
+The census below proves that these exhaust the minimum-volume cases. Its larger-volume minimizers need not have this structure.
+
+\newpage
+\section{An exhaustive search by surface area}
+We now drop the restrictions on cube degrees. A witness with $S=144$ is known, so we enumerate all regular polycubes of area at most 144 with faces of size one or two. We impose no a priori restriction on topology.
+
+\begin{lemma}\label{local}
+At each lattice vertex require the boundary link to be empty or one cycle, and forbid three incident exposed squares with a common oriented normal. In addition, forbid straight triples of consecutive exposed squares having a common plane and oriented normal. These tests are necessary and sufficient for regularity and face size at most two.
+\end{lemma}
+\begin{proof}
+Intersect a small sphere around a grid vertex with the boundary. Each incident boundary square contributes an arc between two of the six signed axis directions. A single cycle is equivalent to the local boundary being a disk. Degree two in the link at each used direction also checks the interior of each grid edge. Square interiors are automatic. For the size restriction, a connected patch of at least three squares contains a path of two steps. This is either an L at a vertex or a straight triple. Conversely either triple violates the size restriction.
+\end{proof}
+
+\paragraph{Local rules.}
+There are $2^8$ possible occupations of the eight octants at a vertex. Exactly 74 pass the two vertex tests of Lemma~\ref{local}, including the two constant patterns. For each partial assignment we list all passing completions. No completion means failure. Any position common to all completions, whether filled or empty, is forced. For each occupied straight triple and each of its four perpendicular directions, at least one of the three translated positions must be occupied. We force the last undecided one when two are empty. All consequences are propagated until no assignment changes.
+
+\paragraph{Surface bound.}
+On each coordinate line the occupied positions split into runs. Each run contributes two exposed squares normal to the line. On a partially assigned line delete the undecided positions and count the runs of occupied symbols. This is a lower bound since a declared gap can never be filled. If the sum over all lines exceeds 72, prune. Only three lines change on assigning one position. Inserting an occupied symbol increases the sum by one exactly when neither nearest decided neighbor is occupied. Inserting an empty symbol increases it by one exactly when both are occupied. Missing neighbors count as empty.
+
+\paragraph{Finite domain.}
+A solid spanning $k$ layers in a direction has $S\ge4k+2$, since each nonempty layer contributes perimeter at least four and there are two end squares. Thus $k\le35$. Translate the lexicographically first cube in $(z,y,x)$ order to the origin and fix all earlier positions empty. Each possible solution lies in $[-34,34]^3$. The implementation uses a padded array with indices $-40,\ldots,39$ on each axis.
+
+\newpage
+\paragraph{Branching and completion.}
+If the occupied octants alone fail a vertex test, decide an unknown octant there. Otherwise, if an occupied straight triple lacks a required neighbor, decide one of the three covering positions. If neither applies, decide any unknown face neighbor of an occupied cube. In every case try both values and restore the previous assignments on return. A conflict rejects a branch. If no choice remains, take all undecided positions empty.
+
+\begin{lemma}
+The procedure outputs each eligible translation class exactly once.
+\end{lemma}
+\begin{proof}
+Fix a target in normalized position. Local implications and the run bound preserve it, and at each decision exactly one branch agrees. When no undecided face neighbor remains, connectivity forbids further target cubes. Thus the target is output, and no two branches can output it.
+
+Conversely all terminal configurations pass Lemma~\ref{local}. Every new occupied cell shares at least a vertex with an earlier occupied cell. In particular a vertex with no occupied cells cannot force occupancy since the all-empty completion is legal. In every one of the 74 legal masks the occupied octants, if present, are face-connected within the mask. The code checks this by a graph traversal for each mask. Consequently vertex connectivity implies face connectivity in a terminal configuration. It also follows that partial occupied projections on individual axes are intervals. At a span of $k$ their run bound is at least $2k+1$, so the search stays within the stated padding even before completion.
+\end{proof}
+
+\paragraph{Test for balance.}
+A seam is an edge shared by two exposed squares in the same plane with the same normal. By Lemma~\ref{local}, every seam corresponds to exactly one domino. If $D$ counts seams, the number of singletons is $S-2D$. Thus we retain precisely the outputs with $S=3D$.
+
+\begin{table}[h]
+\centering
+\caption{Extremizers at $S=144$. Every column identifies translates. The final column also identifies mirror images.}\label{tab}
+\begin{tabular}{rrrr}
+\toprule
+Volume & Translations only & Proper rotations & All isometries\\
+\midrule
+36 & 92,118 & 3,944 & 2,150\\
+40 & 4,464 & 186 & 114\\
+44 & 252 & 17 & 14\\
+\midrule
+Total & 96,834 & 4,147 & 2,278\\
+\bottomrule
+\end{tabular}
+\end{table}
+The search returns 34,332,907 translation classes. Of these, 885,654 have area 144. No smaller area passes the balance test. Table~\ref{tab} gives all the matches. The count for volume 36 agrees with Proposition~\ref{star}, and the bound $3n\le4V+2$ rules out any other multiplicity at that volume.
+
+\newpage
+\section{Verification and reproducibility}
+\paragraph{Two runs.}
+The default build of \texttt{surface.cpp} constructs the boundary link and maintains the runs using bit masks. The audit build instead tests face connectivity of both colors of octants, excludes alternating colors around a grid edge, and checks for an exposed L. It scans to the nearest assigned position in each direction to update the run count. It also changes the decision order and reverses the seam-counting directions. Both builds use the same recursion and the same straight-triple rule. They agree on the entire area histogram and the complete set of balanced shapes.
+
+\paragraph{Orbits.}
+For each output we translate the minima of its three coordinates to zero and sort its cells. The 48 signed permutations of coordinates give the full orbit. Those of determinant $+1$ give the proper-rotation orbit. For a three-dimensional polycube, any isometry of the solid must permute the coordinate directions up to sign, as witnessed by its extreme faces. The verifier checks the presence of every image in the output and detects duplicated translation classes. Exactly 1,869 full orbits split into two proper-rotation orbits.
+
+\paragraph{Topology and face counts.}
+The Python verifier reads each representative as a set of cube coordinates. It checks connectivity, groups exposed squares by oriented supporting plane and flood-fills each patch. For all 2,278 representatives it finds 48 patches of each size. It constructs links from the corners of unit squares, checks two incidents per boundary edge, and traverses the boundary through shared edges. Every boundary is connected and has 144 vertices, 288 edges and 144 unit squares. Its Euler characteristic is zero. Since the boundary is a closed orientable surface, it has genus one. This completes the computer-assisted proof of Theorem~\ref{thm}.
+
+\paragraph{Reproduction.}
+The accompanying repository \cite{code} includes the complete area histogram, one coordinate list per full orbit and three example meshes. Run \texttt{python3 check.py} to verify the catalogue, \texttt{python3 family.py} to compare all volume-36 examples with the rectangle construction, and \texttt{python3 meshes.py} to verify the triangle meshes. Run \texttt{bash reproduce.sh} and \texttt{bash reproduce.sh audit} for the two exhaustive searches. Each partitions the binary decision tree at depth 20, assigning shallower terminals to part zero. Catalogue verification alone checks the witnesses. The lower bound uses the exhaustive runs.
+
+\begin{thebibliography}{9}
+\bibitem{friedman} E. Friedman, \emph{Problem of the Month, June 2014}, Math Magic. Problem by G. Sicherman. \url{https://erich-friedman.github.io/mathmagic/0614.html}.
+\bibitem{saito} Y. Saito, \emph{Polycubes with equally many square and domino faces}, preprint, December 4, 2026. \url{https://github.com/retortpasta/square-domino-polycubes}.
+\bibitem{code} Y. Saito, \emph{Balanced square-and-domino polycubes with manifold boundary}, code and data, 2026. \url{https://github.com/retortpasta/regular-square-domino-polycubes}.
+\end{thebibliography}
+\end{document}
